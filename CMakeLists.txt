@@ -39,6 +39,9 @@ FetchContent_Declare(boost
     GIT_TAG        boost-1.89.0
 )
 
+# Only configure Boost.Beast and its dependencies rather than every Boost library.
+# This also skips Boost.Locale, whose CMakeLists.txt fails with CMake 4.5+ (boostorg/boost#1162).
+set(BOOST_INCLUDE_LIBRARIES beast)
 FetchContent_MakeAvailable(boost)
 
 # Use breakpad on all platforms
