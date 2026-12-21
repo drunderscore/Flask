@@ -56,6 +56,8 @@ set(SUBHOOK_TESTS OFF)
 set(SUBHOOK_STATIC ON)
 add_subdirectory(subhook)
 
+include(cmake/SourceSDKLibraries.cmake)
+
 set(PROTO_SOURCE_DIR src/Protocol)
 add_library(FlaskNetworkProtocol OBJECT ${PROTO_SOURCE_DIR}/flask.proto)
 target_link_libraries(FlaskNetworkProtocol PUBLIC protobuf::libprotobuf)
@@ -149,15 +151,15 @@ if (UNIX)
     )
 
     target_link_directories(Flask PRIVATE source-sdk-2013/src/lib/public/linux64 ${TF2_PATH}/bin/linux64)
-    target_link_libraries(Flask PRIVATE -l:tier1.a steam_api -l:mathlib.a)
+    target_link_libraries(Flask PRIVATE steam_api)
 
     set_target_properties(Flask PROPERTIES PREFIX "")
 elseif (WIN32)
     target_compile_definitions(Flask PRIVATE WIN32_LEAN_AND_MEAN)
     target_include_directories(Flask PRIVATE source-sdk-2013/src/public/tier1)
 
-    target_link_directories(Flask PRIVATE source-sdk-2013/src/lib/public/win64 ${CMAKE_CURRENT_SOURCE_DIR}/Libraries/Windows/x64/)
-    target_link_libraries(Flask PRIVATE tier1 legacy_stdio_definitions steam_api64 mathlib)
+    target_link_directories(Flask PRIVATE source-sdk-2013/src/lib/public/x64 ${CMAKE_CURRENT_SOURCE_DIR}/Libraries/Windows/x64/)
+    target_link_libraries(Flask PRIVATE legacy_stdio_definitions steam_api64)
 endif ()
 
-target_link_libraries(Flask PRIVATE tier0 spdlog::spdlog JMP FlaskNetworkProtocol sentry::sentry subhook::subhook Boost::beast)
+target_link_libraries(Flask PRIVATE sdk_tier1 sdk_mathlib tier0 spdlog::spdlog JMP FlaskNetworkProtocol sentry::sentry subhook::subhook Boost::beast)
