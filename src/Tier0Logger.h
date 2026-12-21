@@ -4,8 +4,12 @@
 #include <tier0/dbg.h>
 
 #undef clamp
+// Source SDK's tier1/strtools.h defines str_size as a macro on _WIN64, which breaks fmt's write_nonfinite().
+#pragma push_macro("str_size")
+#undef str_size
 #include <mutex>
 #include <spdlog/sinks/base_sink.h>
+#pragma pop_macro("str_size")
 
 namespace Flask
 {
